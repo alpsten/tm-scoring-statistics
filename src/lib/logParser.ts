@@ -124,6 +124,40 @@ function fixLineEncoding(s: string): string {
   }
 }
 
+// The app's newer log format writes resources as icon tokens instead of words, and appends
+// the payment breakdown to play lines:
+//   "X played Pets [ -10:r:mc: ]"        (old: "X played Pets")
+//   "X gained 3:p:heat:"                 (old: "X gained 3 heat production")
+//   "X gained 5:r:mc:"                   (old: "X gained 5 M€")
+//   "X added 1:cr:animal: to Pets"       (old: "X added 1 Animal to Pets")
+//   "X removed 1:cr:floater: from X's Y" (old: "X removed 1 resource(s) from X's Y")
+//   "X stole 2 :r:steel: from Z"         (old: "X stole 2 steel from Z")
+// Each line is rewritten into the old wording up front so every matcher below handles both
+// formats. Old-format lines contain no tokens and pass through unchanged.
+const LOG_TOKEN_RE = /(\d+|a) ?:(p|r|cr):([\w-]+):/g
+
+// Old wording: "M€", "1 plant" / "2 plants", but always "N plant production"
+function tokenResourceName(res: string, plural: boolean): string {
+  if (res === 'mc') return 'M€'
+  if (res === 'plants') return plural ? 'plants' : 'plant'
+  return res
+}
+
+function normalizeLogLine(line: string): string {
+  let out = line
+  // Payment breakdown on play lines: "played Card [ -3:r:titanium: -6:r:mc: ]" / "[ 0 ]"
+  if (out.includes(' played ')) out = out.replace(/\s*\[[^\]]*\]$/, '')
+  if (!out.includes(':')) return out
+  // Resources spent off a card: the old format always said "resource(s)" here
+  out = out.replace(/ removed (\d+):cr:[\w-]+: from /, ' removed $1 resource(s) from ')
+  out = out.replace(/ removed a:cr:[\w-]+: from /, ' removed a resource from ')
+  return out.replace(LOG_TOKEN_RE, (_, count: string, kind: string, res: string) => {
+    if (kind === 'p') return `${count} ${tokenResourceName(res, false)} production`
+    if (kind === 'r') return `${count} ${tokenResourceName(res, count !== '1')}`
+    return count === '1' ? `${count} ${res}` : `${count} ${res}(s)`
+  })
+}
+
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
@@ -174,7 +208,7 @@ export interface ParsedLog {
 
 export function parseGameLog(raw: string): ParsedLog {
   const text = fixEncoding(raw)
-  const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
+  const lines = text.split('\n').map(l => normalizeLogLine(l.trim())).filter(Boolean)
 
   const result: ParsedLog = {
     players: [],
@@ -404,7 +438,7 @@ export function parseGameLog(raw: string): ParsedLog {
     // Note: unlike "card(s)"/"resource(s)" (always literal), resource type names are
     // genuinely pluralized — singular counts drop the "(s)" entirely (e.g. "1 Animal"
     // vs "2 Animal(s)") — so the suffix must be optional here.
-    const addedMatch = line.match(/^(.+) added (\d+) (\w+)(?:\(s\))? to (.+)$/)
+    const addedMatch = line.match(/^(.+) added (\d+) ([\w-]+)(?:\(s\))? to (.+)$/)
     if (addedMatch) {
       const player = addedMatch[1].trim()
       const targetCard = CARD_NAME_CORRECTIONS[addedMatch[4].trim()] ?? addedMatch[4].trim()

@@ -1,7 +1,7 @@
 export const ALL_MAPS = [
   'Tharsis', 'Hellas', 'Elysium', 'Arabia Terra',
   'Amazonis Planitia', 'Terra Cimmeria', 'Vastitas Borealis', 'Utopia Planitia',
-  'Vastitas Borealis Nova', 'Hollandia', 'Terra Cimmeria Nova',
+  'Vastitas Borealis Nova', 'Hollandia', 'Terra Cimmeria Nova', 'Amazonis Planitia (BIG)',
 ]
 
 // Expansions shown on the Games filter and selectable when recording a game

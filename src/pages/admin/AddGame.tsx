@@ -151,9 +151,9 @@ const RANDOM_MILESTONES = [
 const RANDOM_AWARDS = [
   'Administrator', 'Banker', 'Benefactor', 'Biologist', 'Botanist', 'Celebrity', 'Collector',
   'Constructor', 'Contractor', 'Cosmic Settler', 'Cultivator', 'Desert Settler', 'Electrician',
-  'Estate Dealer', 'Excentric', 'Forecaster', 'Founder', 'Highlander', 'Incorporator', 'Industrialist',
+  'Estate Dealer', 'Excentric', 'Forecaster', 'Founder', 'Highlander', 'Incorporator', 'Industrialist', 'Innovator',
   'Investor', 'Landlord', 'Landscaper', 'Lunar Magnate', 'Magnate', 'Manufacturer', 'Metropolist', 'Miner', 'Mogul',
-  'Politician', 'Promoter', 'Rugged', 'Scientist', 'Space Baron', 'Suburbian', 'Thermalist', 'Traveller',
+  'Physicist', 'Politician', 'Promoter', 'Rugged', 'Scientist', 'Space Baron', 'Suburbian', 'Thermalist', 'Traveller',
   'Venuphile', 'Visionary', 'Zoologist',
 ].sort()
 
