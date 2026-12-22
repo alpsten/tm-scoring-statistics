@@ -144,7 +144,14 @@ function tokenResourceName(res: string, plural: boolean): string {
 }
 
 function normalizeLogLine(line: string): string {
+  // Text copied from the browser can carry invisible characters (non-breaking or other
+  // Unicode spaces, doubled spaces) that look identical on screen but make a card name fail
+  // the card-reference lookup. Flatten them to single plain spaces. (Zero-width characters
+  // are stripped earlier, in parseGameLog, because fixEncoding would mangle them.)
   let out = line
+    .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
+    .replace(/ {2,}/g, ' ')
+    .trim()
   // Payment breakdown on play lines: "played Card [ -3:r:titanium: -6:r:mc: ]" / "[ 0 ]"
   if (out.includes(' played ')) out = out.replace(/\s*\[[^\]]*\]$/, '')
   if (!out.includes(':')) return out
@@ -207,7 +214,11 @@ export interface ParsedLog {
 }
 
 export function parseGameLog(raw: string): ParsedLog {
-  const text = fixEncoding(raw)
+  // Before the mojibake fix: drop zero-width characters (fixEncoding would mangle them), and
+  // turn a stray non-breaking space into a plain one — otherwise it makes the whole line fail
+  // to decode, leaving e.g. the player's name garbled. A mis-decoded UTF-8 non-breaking space
+  // is always "Â" + U+00A0, so that pair is left for fixEncoding to repair.
+  const text = fixEncoding(raw.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/(?<!Â)\u00A0/g, ' '))
   const lines = text.split('\n').map(l => normalizeLogLine(l.trim())).filter(Boolean)
 
   const result: ParsedLog = {
