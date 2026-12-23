@@ -121,7 +121,7 @@ const COLONY_TILES = [
 const PATHFINDERS_COLONY_TILES = ['Iapetus II']
 
 const MAP_MILESTONES: Record<string, string[]> = {
-  'Tharsis':           ['Terraformer29', 'Mayor', 'Gardener', 'Builder7', 'Planner'],
+  'Tharsis':           ['Terraformer35', 'Mayor', 'Gardener', 'Builder8', 'Planner'],
   'Hellas':            ['Diversifier', 'Tactician4', 'Polar Explorer', 'Energizer', 'Rim Settler'],
   'Elysium':           ['Generalist', 'Specialist', 'Ecologist', 'Tycoon10', 'Legend4'],
   'Utopia Planitia':   ['Manager', 'Pioneer3', 'Trader', 'Metallurgist', 'Researcher'],
