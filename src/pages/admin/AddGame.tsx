@@ -125,8 +125,8 @@ const MAP_MILESTONES: Record<string, string[]> = {
   'Hellas':            ['Diversifier', 'Tactician4', 'Polar Explorer', 'Energizer', 'Rim Settler'],
   'Elysium':           ['Generalist', 'Specialist', 'Ecologist', 'Tycoon10', 'Legend4'],
   'Utopia Planitia':   ['Manager', 'Pioneer3', 'Trader', 'Metallurgist', 'Researcher'],
-  'Terra Cimmeria':    ['Planetologist', 'Architect', 'Coast Guard', 'Forester3', 'Fundraiser'],
-  'Vastitas Borealis': ['Agronomist', 'Spacefarer4', 'Geologist', 'Engineer', 'Farmer'],
+  'Terra Cimmeria (Fan)':    ['Planetologist', 'Architect', 'Coast Guard', 'Forester3', 'Fundraiser'],
+  'Vastitas Borealis (Fan)': ['Agronomist', 'Spacefarer4', 'Geologist', 'Engineer', 'Farmer'],
 }
 
 const MAP_AWARDS: Record<string, string[]> = {
@@ -134,8 +134,8 @@ const MAP_AWARDS: Record<string, string[]> = {
   'Hellas':            ['Cultivator', 'Magnate', 'Space Baron', 'Excentric', 'Contractor'],
   'Elysium':           ['Celebrity', 'Industrialist', 'Desert Settler', 'Estate Dealer', 'Benefactor'],
   'Utopia Planitia':   ['Suburbian', 'Investor', 'Botanist', 'Incorporator', 'Metropolist'],
-  'Terra Cimmeria':    ['Electrician', 'Founder', 'Mogul', 'Zoologist', 'Forecaster'],
-  'Vastitas Borealis': ['Traveller', 'Landscaper', 'Highlander', 'Promoter', 'Blacksmith'],
+  'Terra Cimmeria (Fan)':    ['Electrician', 'Founder', 'Mogul', 'Zoologist', 'Forecaster'],
+  'Vastitas Borealis (Fan)': ['Traveller', 'Landscaper', 'Highlander', 'Promoter', 'Blacksmith'],
 }
 
 const RANDOM_MILESTONES = [

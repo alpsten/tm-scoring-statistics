@@ -68,7 +68,7 @@ export default function Games() {
   const fanExpansions      = ALL_EXPANSIONS.filter(e => UNOFFICIAL_EXPANSIONS.has(e))
   const officialMaps      = ALL_MAPS.filter(m => !UNOFFICIAL_MAPS.has(m) && !m.endsWith('Nova'))
   const officialMapsNova  = ALL_MAPS.filter(m => !UNOFFICIAL_MAPS.has(m) && m.endsWith('Nova'))
-  const fanMapsSecondRow = new Set(['Vastitas Borealis', 'Hollandia'])
+  const fanMapsSecondRow = new Set(['Vastitas Borealis (Fan)', 'Hollandia (Fan)'])
   const fanMaps          = ALL_MAPS.filter(m => UNOFFICIAL_MAPS.has(m) && !fanMapsSecondRow.has(m))
   const fanMapsVastitas   = ALL_MAPS.filter(m => UNOFFICIAL_MAPS.has(m) && fanMapsSecondRow.has(m))
 
